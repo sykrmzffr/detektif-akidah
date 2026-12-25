@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Detektif Akidah</title>
+    <meta name="theme-color" content="#2f9fd6" />
+    <link rel="icon" href="./assets/magnifier-CObRSjKJ.png" />
+    <!-- Asked for at once, not only after the game has arrived. -->
+    <link rel="preload" as="font" type="font/woff2" href="./assets/baloo2-B_TVFhwJ.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="./assets/nunito-BzFMHfZw.woff2" crossorigin />
+    <link rel="preload" as="fetch" href="./world/school.json" crossorigin />
+    <script>
+      // The game itself did not arrive: say so, or the cat would search forever.
+      const missed = () => {
+        document.querySelector('#loading p').textContent = 'Permainan tidak dapat dimuatkan. Semak internet dan cuba lagi.'
+        document.querySelector('#loading .btn').hidden = false
+      }
+      addEventListener('error', (e) => { if (e.target.tagName === 'SCRIPT') missed() }, true)
+      // main.ts stops this clock when it arrives.
+      window.slow = setTimeout(missed, 20000)
+    </script>
+    <script type="module" crossorigin src="./assets/index-BUkrKHW0.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DfNsi-TV.css">
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="loading" role="status">
+      <div class="seek" aria-hidden="true">
+        <svg class="cat" viewBox="0 -8 200 198" width="230" height="228"><g id="cat">
+          <path d="M26 96 20 24 78 62ZM174 96 180 24 122 62Z" fill="#e8792b" /><path d="M36 78 32 44 60 62ZM164 78 168 44 140 62Z" fill="#ffc2b0" />
+          <ellipse cx="100" cy="122" rx="76" ry="62" fill="#f08a34" />
+          <path d="M26 118q14 0 24 6M28 138q12-2 22 0M174 118q-14 0-24 6M172 138q-12-2-22 0" stroke="#b9531a" stroke-width="7" stroke-linecap="round" fill="none" />
+          <ellipse cx="100" cy="146" rx="34" ry="25" fill="#fff1dc" />
+          <ellipse cx="70" cy="114" rx="10" ry="13" fill="#17232a" /><ellipse cx="130" cy="114" rx="10" ry="13" fill="#17232a" /><circle cx="73" cy="109" r="4" fill="#fff" /><circle cx="133" cy="109" r="4" fill="#fff" />
+          <path d="M92 132h16l-8 9Z" fill="#d9536b" /><path d="M100 141q0 11-12 10M100 141q0 11 12 10" stroke="#17232a" stroke-width="4" stroke-linecap="round" fill="none" />
+          <path d="M132 46 146 -2 156 4 146 50Z" fill="#c4162e" />
+          <path d="M54 72Q52 14 82 18q18 8 36 0 30-4 28 54Z" fill="#7d4420" /><path d="M55 42q45 12 90 0v16q-45 12-90 0Z" fill="#ffcc5b" /><path d="M14 74q86-22 172 0-10 20-86 20T14 74Z" fill="#8f5128" />
+        </g></svg>
+        <div class="lens"><div><svg viewBox="0 -8 200 198" width="345" height="342"><use href="#cat" /></svg></div></div>
+      </div>
+      <div class="paws" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p>Sedang memuatkan…</p>
+      <div class="load" hidden><i></i></div>
+      <button class="btn good" type="button" onclick="location.reload()" hidden>Cuba lagi</button>
+    </div>
+  </body>
+</html>
